@@ -1,0 +1,17 @@
+# Cache POS / shared assets for 30 minutes
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 minutes"
+    ExpiresByType text/javascript "access plus 30 minutes"
+    ExpiresByType application/javascript "access plus 30 minutes"
+    ExpiresByType application/x-javascript "access plus 30 minutes"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=1800, immutable"
+        Header unset ETag
+    </FilesMatch>
+</IfModule>
+
+FileETag None
